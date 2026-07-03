@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro Medico AAAAAAAA — Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-light">
+  <main class="container py-5">
+    <h1 class="text-center mb-1">Centro Medico AAAAAAA</h1>
+    <p class="text-center text-muted mb-4">Prenota la tua visita specialistica</p>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="card-title h4">Accedi</h2>
+            <form id="login-form">
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" id="login-email" class="form-control" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" id="login-password" class="form-control" required />
+              </div>
+              <p id="login-error" class="text-danger small"></p>
+              <button type="submit" class="btn btn-primary w-100">Accedi</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="card-title h4">Registrati</h2>
+            <form id="registra-form">
+              <div class="mb-3">
+                <label class="form-label">Tipo account</label>
+                <select id="registra-ruolo" class="form-select">
+                  <option value="paziente">Paziente</option>
+                  <option value="dottore">Medico</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Nome e cognome</label>
+                <input type="text" id="registra-full-name" class="form-control" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" id="registra-email" class="form-control" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" id="registra-password" class="form-control" minlength="8" required />
+              </div>
+
+              <div id="campi-paziente">
+                <div class="mb-3">
+                  <label class="form-label">Data di nascita</label>
+                  <input type="date" id="registra-data-nascita" class="form-control" />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Telefono</label>
+                  <input type="tel" id="registra-telefono" class="form-control" />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Codice fiscale</label>
+                  <input type="text" id="registra-codice-fiscale" class="form-control" maxlength="16" />
+                </div>
+              </div>
+
+              <div id="campi-dottore" hidden>
+                <div class="mb-3">
+                  <label class="form-label">Specializzazione</label>
+                  <select id="registra-specializzazione-id" class="form-select"></select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Numero di iscrizione all'albo</label>
+                  <input type="text" id="registra-licenza" class="form-control" />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Biografia</label>
+                  <textarea id="registra-biografia" class="form-control" rows="3"></textarea>
+                </div>
+              </div>
+
+              <p id="registra-errore" class="text-danger small"></p>
+              <button type="submit" class="btn btn-primary w-100">Crea account</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
