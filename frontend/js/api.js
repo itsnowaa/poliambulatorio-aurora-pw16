@@ -13,7 +13,7 @@ function setSession(token, ruolo){
     localStorage.setItem("ruolo", ruolo);
 }
 
-function setSession(){
+function clearSession(){
     localStorage.removeItem("token");
     localStorage.removeItem("ruolo");
 }
