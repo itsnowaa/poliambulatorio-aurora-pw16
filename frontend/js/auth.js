@@ -82,7 +82,9 @@ async function handleRegistrazione(event) {
 
 
 function toggleCampiRuolo(){
-    const ruolo = document.getElementById("registra-ruolo").value
+    const guard = document.getElementById("registra-ruolo");    /* Senza il guard, quando auth.js viene caricato su paziente/dottore.html sarebbe poi ruolo = null.value -> TypeError */
+    if (!guard) return;
+    const ruolo = guard.value;
 
     document.getElementById("campi-paziente").hidden = ruolo !== "paziente";
     document.getElementById("campi-dottore").hidden = ruolo !== "dottore";
@@ -94,4 +96,11 @@ function logout(){
     window.location.href = "index.html";
 }
 
-/* funzione ruoloRichiesto? */
+
+function requireRuolo(ruoloAtteso){
+
+    if (getToken() === null || getRuolo() !== ruoloAtteso){
+        window.location.href = "index.html";
+    }
+
+}
