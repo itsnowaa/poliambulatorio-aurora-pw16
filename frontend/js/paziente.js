@@ -26,6 +26,7 @@ async function loadSpecializzazioni() {     // Il paziente seleziona la speciali
     .join("");
 
     select.addEventListener("change", () => loadDottori(select.value));
+    loadDottori(select.value);
 
     
 }

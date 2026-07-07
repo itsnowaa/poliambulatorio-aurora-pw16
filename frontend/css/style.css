@@ -1,0 +1,19 @@
+.btn:hover {
+    filter: brightness(0.85);
+    transition: filter 0.15s ease;
+}
+
+.posto-giorno {
+    margin-bottom: 1rem;
+}
+
+.posto-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 576px) {
+  .posto-buttons { flex-direction: column; }
+}
