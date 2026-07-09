@@ -2,10 +2,12 @@
 document.addEventListener("DOMContentLoaded", init);
 
 async function init() {
-    requireRuolo("paziente");
+    requireRuolo("paziente"); 
+    const me = await apiFetch("/api/auth/me", { auth: true });
+    document.getElementById("nome-paziente").textContent = me.full_name;
     loadSpecializzazioni();
     loadMiePrenotazioni();
-    
+   
     document.getElementById("prenotazione-form")?.addEventListener("submit", handlePrenotazione);
 }
 

@@ -40,6 +40,14 @@ class DottoreService:
         salto = timedelta(minutes=data.durata)
         cursor = datetime.combine(data.data, data.orario_inizio)
         fine = datetime.combine(data.data, data.orario_fine)
+        if  self.db.query(models.Disponibilita).filter(
+            models.Disponibilita.id_dottore == dottore.id,
+            models.Disponibilita.data == data.data,
+            models.Disponibilita.orario_inizio >= data.orario_inizio,
+            models.Disponibilita.orario_inizio < data.orario_fine
+        ).first():
+                raise ValueError("Hai già inserito queste disponibilità")
+        
 
         posti = []
 

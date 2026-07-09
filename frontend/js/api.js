@@ -34,7 +34,11 @@ async function apiFetch(path, {method = "GET", body, auth = true} = {}) {
 
     if(!response.ok){
         const problem = await response.json().catch(() => null);
-        throw new Error(problem?.detail ?? `Errore ${response.status}`);
+        const detail = problem?.detail;
+        const message = Array.isArray(detail)
+            ? detail.map(e => e.msg).join(", ")
+            : detail ?? `Errore ${response.status}`;
+        throw new Error(message);
     }
     
     if (response.status === 204) return null;
@@ -46,13 +50,11 @@ async function login(email, password) {     /*  /api/me/login si aspetta un form
     const form = new URLSearchParams();
     form.set("username", email);     /* stesso limite di auth.py, il campo "username" si riferisce alla mail, è una limitazione di OAuth2PasswordRequestForm*/
     form.set("password", password);
-
     const response = await fetch(`${API_BASE}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type":"application/x-www-form-urlencoded"},
         body: form,
     });
-
     if(!response.ok){
         const problem = await response.json().catch(() => null);
         throw new Error(problem?.detail ?? "Credenziali non valide");

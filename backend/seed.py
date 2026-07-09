@@ -62,6 +62,18 @@ def seed():
         licenza = "MI123456",
         biografia = "Specializzato nella diagnosi e nel trattamento dei disturbi del sonno, delle cefalee croniche e delle malattie neurodegenerative.",
     )
+    dottore_neurologo2 = models.Dottore(
+    email = "laura.verdi@email.finta",
+    hashed_password = security.hash_password(PASSWORD_DEMO),
+    full_name = "Laura Verdi",
+    id_specializzazione = Neurologia.id,
+    licenza = "RM987654",
+    biografia = (
+        "Esperta nella gestione dell'epilessia, dei disturbi del movimento e "
+        "delle neuropatie periferiche. Approccio clinico basato su diagnosi "
+        "precise e percorsi terapeutici personalizzati."
+    ),
+)
 
     dottore_oftalmologo = models.Dottore(
         email = "giuliacasetta@email.finta",
@@ -81,7 +93,7 @@ def seed():
         biografia = "Specialista nello studio e nella cura delle malattie del sangue, tra cui anemie, disturbi della coagulazione e patologie immuno-ematologiche.",
     )
 
-    db.add_all([dottore_cardiologo, dottore_dermatologo, dottore_pediatrico, dottore_neurologo, dottore_oftalmologo, dottore_ematologo])
+    db.add_all([dottore_cardiologo, dottore_dermatologo, dottore_pediatrico, dottore_neurologo, dottore_neurologo2, dottore_oftalmologo, dottore_ematologo])
     db.commit()
 
 
@@ -99,6 +111,8 @@ def seed():
     
     disponibilita_neurologo = DottoreService(db).add_disponibilita(
         dottore_neurologo, schemas.CreaDisponibilita(data =  date(2026, 7, 4), orario_inizio= time(9,0), orario_fine= time(13,0), durata=30))
+    disponibilita_neurologo2 = DottoreService(db).add_disponibilita(
+        dottore_neurologo2, schemas.CreaDisponibilita(data =  date(2026, 7, 4), orario_inizio= time(9,0), orario_fine= time(13,0), durata=30))
     
     disponibilita_oftalmologo_mattina = DottoreService(db).add_disponibilita(
         dottore_oftalmologo, schemas.CreaDisponibilita(data =  date(2026, 7, 1), orario_inizio= time(9,0), orario_fine= time(13,0), durata=30))

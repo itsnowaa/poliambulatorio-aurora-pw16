@@ -54,7 +54,7 @@ async function handleRegistrazione(event) {
         ? {
             ...dati_comuni,
             data_di_nascita: document.getElementById("registra-data-nascita").value,
-            telefono: document.getElementById("registra-telefono").value,
+            telefono: document.getElementById("registra-telefono").value.replace(/\s+/g, ""),
             codice_fiscale: document.getElementById("registra-codice-fiscale").value,
         }
         : {
@@ -63,7 +63,23 @@ async function handleRegistrazione(event) {
             licenza: document.getElementById("registra-licenza").value,
             biografia: document.getElementById("registra-biografia").value,
         }
-    
+       
+        if (!/^[a-zA-ZÀ-ÿ\s'-]+$/.test(dati_comuni.full_name)) {
+            errore.textContent = "Il nome deve contenere solo lettere";
+            return;
+        }
+
+        if (ruolo === "paziente" && !/^\d+$/.test(payload.telefono)) {      
+            errore.textContent = "Il numero di telefono deve contenere solo cifre";
+            return;
+        }
+
+        if (ruolo === "paziente" && (payload.telefono.length < 5 || payload.telefono.length > 30)){
+            errore.textContent = "Il numero di telefono deve essere tra 5 e 30 cifre";
+            return;
+        }
+
+
     const url = ruolo === "paziente"
     ? "/api/auth/registra/paziente"
     : "/api/auth/registra/dottore";

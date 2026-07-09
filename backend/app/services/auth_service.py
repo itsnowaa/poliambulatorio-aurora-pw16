@@ -21,13 +21,19 @@ class AuthService:
         return utente
 
 
-
     def _email_uguali(self, email: str) -> bool:
         return self.db.query(models.Utente).filter(models.Utente.email == email).first() is not None
-    
+
+    def _cf_uguali(self, codice_fiscale) -> bool:
+        return self.db.query(models.Paziente).filter(models.Paziente.codice_fiscale == codice_fiscale).first() is not None
+
+
     def registra_pazienti(self, data: schemas.CreaPaziente) -> models.Paziente:
         if self._email_uguali(data.email):
             raise ValueError("Email già registrata")
+        
+        if self._cf_uguali(data.codice_fiscale):
+            raise ValueError("Codice fiscale già registrato")
         
         paziente = models.Paziente(
 
