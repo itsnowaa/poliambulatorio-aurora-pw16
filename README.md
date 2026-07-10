@@ -52,6 +52,11 @@ pip install -r requirements.txt
 python seed.py
 uvicorn app.main:app --reload
 ```
+> **Nota (Windows):** Se il comando `venv\Scripts\activate` restituisce un errore di autorizzazione, eseguire prima il seguente comando in PowerShell:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
 Il comando `seed.py` inizializza il database con i dati necessari per il primo avvio.
 Il server API sarà disponibile su `http://127.0.0.1:8000`.  
 La documentazione API:
